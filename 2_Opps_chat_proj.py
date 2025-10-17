@@ -17,15 +17,40 @@ class ChatHookup:
                         
                              """))
         if u_input == 1:
-            pass
+            self.signup()
         elif u_input == 2:
-            pass
+            # call the login method (not the boolean attribute `loggedin`)
+            self.login()
         elif u_input == 3:
             pass
         elif u_input == 4:
             pass
         else :
             exit()
+
+    def signup(self):
+        email = input("Enter you email address : ")
+        Pass = input('Enter the password : ')
+        self.username = email
+        self.password=Pass
+        print('You now you are signedup, now try to login/n')
+        self.home()
+
+    def login(self):
+        while True:
+            input_email = input("Write your email address : ")
+            input_pass = input("Write you login password : ")
+            if self.username == input_email:
+                if self.password==input_pass:
+                    print("Woah you loggedin now dont try to dance only backflip is allowed")
+                    break
+                else:
+                    print("Incorrect Password Pls try again ---> ")
+                    continue
+            else:
+                print("Incorrect username try again ---> ")
+                continue
+        self.home()
 
 
 chat_H = ChatHookup()
