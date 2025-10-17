@@ -1,3 +1,6 @@
+
+
+
 class ChatHookup:
     def __init__(self):
         self.username=''
@@ -22,7 +25,7 @@ class ChatHookup:
             # call the login method (not the boolean attribute `loggedin`)
             self.login()
         elif u_input == 3:
-            pass
+            self.post()
         elif u_input == 4:
             pass
         else :
@@ -37,20 +40,39 @@ class ChatHookup:
         self.home()
 
     def login(self):
-        while True:
-            input_email = input("Write your email address : ")
-            input_pass = input("Write you login password : ")
-            if self.username == input_email:
-                if self.password==input_pass:
-                    print("Woah you loggedin now dont try to dance only backflip is allowed")
-                    break
+        if self.username =='' and self.password=='':
+            print("Yo bro pehle Singup to krle")
+            self.signup()
+        else:
+                
+            while True:
+                input_email = input("Write your email address : ")
+                input_pass = input("Write you login password : ")
+                if self.username == input_email:
+                    if self.password==input_pass:
+                        print("Woah you loggedin now dont try to dance only backflip is allowed")
+                        break
+                    else:
+                        print("Incorrect Password Pls try again ---> ")
+                        continue
                 else:
-                    print("Incorrect Password Pls try again ---> ")
+                    print("Incorrect username try again ---> ")
                     continue
-            else:
-                print("Incorrect username try again ---> ")
-                continue
-        self.home()
+            self.home()
+
+    def post(self):
+        if self.username=='' and self.password=='':
+            print("Signup First!")
+        else:
+            caption = input("Write caption of the Post : ")
+            from PIL import Image
+            path = input("Write path of image that you wanna post: ")
+
+            print(caption+'\n\n')
+            from term_image.image import from_file, BlockImage
+            img = BlockImage.from_file(path)
+            img.draw()
+
 
 
 chat_H = ChatHookup()
